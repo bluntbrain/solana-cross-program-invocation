@@ -1,0 +1,27 @@
+{
+  "name": "solana-cpi-counter",
+  "version": "1.0.0",
+  "description": "A Solana counter program demonstrating Cross-Program Invocation concepts",
+  "scripts": {
+    "build:double": "cd double-contract && cargo build-sbf",
+    "build:cpi": "cd cpi-contract && cargo build-sbf", 
+    "build": "npm run build:double && npm run build:cpi",
+    "test": "cd client && bun test",
+    "setup": "cd client && bun install",
+    "clean": "cd double-contract && cargo clean && cd ../cpi-contract && cargo clean && cd ../client && rm -rf node_modules"
+  },
+  "keywords": [
+    "solana",
+    "blockchain",
+    "cpi",
+    "smart-contracts",
+    "rust",
+    "web3"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/solana-cpi-counter.git"
+  }
+}
