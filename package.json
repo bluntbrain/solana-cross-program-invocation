@@ -4,11 +4,12 @@
   "description": "A Solana counter program demonstrating Cross-Program Invocation concepts",
   "scripts": {
     "build:double": "cd double-contract && cargo build-sbf",
-    "build:cpi": "cd cpi-contract && cargo build-sbf", 
-    "build": "npm run build:double && npm run build:cpi",
+    "build:cpi": "cd cpi-contract && cargo build-sbf",
+    "build:pda": "cd pda-contract && cargo build-sbf",
+    "build": "npm run build:double && npm run build:cpi && npm run build:pda",
     "test": "cd client && bun test",
     "setup": "cd client && bun install",
-    "clean": "cd double-contract && cargo clean && cd ../cpi-contract && cargo clean && cd ../client && rm -rf node_modules"
+    "clean": "cd double-contract && cargo clean && cd ../cpi-contract && cargo clean && cd ../pda-contract && cargo clean && cd ../client && rm -rf node_modules"
   },
   "keywords": [
     "solana",

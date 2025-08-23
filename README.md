@@ -8,10 +8,11 @@ This project shows how one Solana program calls another program. The main focus 
 
 ## How It Works
 
-We have two programs:
+We have three programs:
 
 1. **Double Contract** - A simple counter that doubles numbers
 2. **CPI Contract** - Calls the double contract using CPI
+3. **PDA Contract** - Demonstrates Program Derived Addresses (PDAs)
 
 The CPI contract doesn't do the math itself. Instead, it calls the double contract to handle the counting logic.
 
@@ -24,6 +25,9 @@ cpi-in-solana/
 │   └── Cargo.toml
 ├── double-contract/
 │   ├── src/lib.rs         # Counter program that gets called
+│   └── Cargo.toml
+├── pda-contract/
+│   ├── src/lib.rs         # PDA demonstration program
 │   └── Cargo.toml
 └── client/
     ├── index.test.ts      # Tests both programs
@@ -88,6 +92,10 @@ You can see this working in `client/cpi.test.ts`.
 
 **invoke()**: The function that makes CPI calls happen. It takes an instruction and the accounts needed.
 
+**invoke_signed()**: Special CPI function that allows programs to sign on behalf of Program Derived Addresses (PDAs). Used when the calling program needs to act as a signer for accounts it owns.
+
+**Program Derived Addresses (PDAs)**: Special accounts owned by programs but without private keys. They're derived deterministically from seeds and the program ID, enabling programs to control accounts programmatically.
+
 **Account Passing**: Accounts get passed from the calling program to the called program. Both programs can read and modify them.
 
 **Program Composition**: Instead of writing one big program, you can split logic into smaller programs that call each other.
@@ -97,7 +105,8 @@ You can see this working in `client/cpi.test.ts`.
 ```bash
 npm run build:cpi      # Build the CPI program
 npm run build:double   # Build the double counter
-npm run build          # Build both programs
+npm run build:pda      # Build the PDA program
+npm run build          # Build all programs
 npm run test           # Run the tests
 npm run clean          # Clean build files
 ```
